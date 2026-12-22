@@ -1,0 +1,19 @@
+pkgname=orivelle-plasma-config
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='OrivelleOS KDE Plasma Glass layout and defaults'
+arch=('any')
+license=('GPL3')
+source=('kdeglobals' 'kwinrc' 'plasmarc' 'plasma-org.kde.plasma.desktop-appletsrc' 'orivelle-kde.sh' 'orivelle.svg' 'OrivelleGlass.colors')
+b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm644 "$srcdir/kdeglobals" "$pkgdir/etc/skel/.config/kdeglobals"
+  install -Dm644 "$srcdir/kwinrc" "$pkgdir/etc/skel/.config/kwinrc"
+  install -Dm644 "$srcdir/plasmarc" "$pkgdir/etc/skel/.config/plasmarc"
+  install -Dm644 "$srcdir/plasma-org.kde.plasma.desktop-appletsrc" "$pkgdir/etc/skel/.config/plasma-org.kde.plasma.desktop-appletsrc"
+  install -Dm755 "$srcdir/orivelle-kde.sh" "$pkgdir/etc/profile.d/orivelle-kde.sh"
+  install -Dm644 "$srcdir/orivelle.svg" "$pkgdir/usr/share/wallpapers/orivelle/orivelle.svg"
+  install -Dm644 "$srcdir/OrivelleGlass.colors" "$pkgdir/usr/share/color-schemes/OrivelleGlass.colors"
+  install -Dm644 /dev/null "$pkgdir/usr/share/orivelle/plasma-config-installed"
+}

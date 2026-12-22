@@ -1,0 +1,15 @@
+[Compositing]
+Enabled=true
+OpenGLIsUnsafe=false
+
+[Effect-blur]
+BlurStrength=8
+NoiseStrength=0
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+translucencyEnabled=true
+
+[Windows]
+BorderlessMaximizedWindows=true

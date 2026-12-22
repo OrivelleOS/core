@@ -1,0 +1,19 @@
+[Colors:Button]
+BackgroundNormal=40,50,78
+ForegroundNormal=235,242,255
+[Colors:Selection]
+BackgroundNormal=104,177,255
+ForegroundNormal=10,18,35
+[Colors:View]
+BackgroundNormal=11,18,38
+ForegroundNormal=232,239,255
+[Colors:Window]
+BackgroundNormal=15,24,48
+ForegroundNormal=232,239,255
+[General]
+Name=Orivelle Glass
+[WM]
+activeBackground=22,34,65
+activeForeground=235,242,255
+inactiveBackground=15,24,48
+inactiveForeground=180,193,220

@@ -1,0 +1,15 @@
+[General]
+ColorScheme=OrivelleGlass
+Name=Orivelle Glass
+
+[KDE]
+LookAndFeelPackage=org.kde.breezedark.desktop
+
+[Icons]
+Theme=breeze-dark
+
+[WM]
+activeBackground=22,34,65
+activeForeground=235,242,255
+inactiveBackground=15,24,48
+inactiveForeground=180,193,220

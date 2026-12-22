@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build package repository
         run: |
-          pacman -Sy --noconfirm base-devel git
+          pacman -Sy --noconfirm base-devel git kcoreaddons kpmcore libpwquality qt6-declarative qt6-svg yaml-cpp extra-cmake-modules libglvnd ninja qt6-tools qt6-translations plasma-meta sddm qt6-wayland
           useradd -m builder
           chown -R builder:builder .
           su builder -c './scripts/build-repo.sh'

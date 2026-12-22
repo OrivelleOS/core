@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Orivelle
-Comment=OrivelleOS desktop session
+Name=Orivelle Plasma
+Comment=OrivelleOS KDE Plasma desktop session
 Exec=/usr/bin/orivelle-session
 TryExec=/usr/bin/orivelle-session
 Type=Application
