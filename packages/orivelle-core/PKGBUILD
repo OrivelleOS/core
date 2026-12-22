@@ -1,0 +1,11 @@
+pkgname=orivelle-core
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Core OrivelleOS desktop packages'
+arch=('x86_64')
+license=('GPL3')
+depends=('orivelle-compositor' 'orivelle-session' 'orivelle-shell' 'orivelle-cli')
+package() {
+  install -Dm644 /dev/null "$pkgdir/usr/share/orivelle/core-installed"
+}
+

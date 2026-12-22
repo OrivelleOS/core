@@ -1,0 +1,14 @@
+pkgname=orivelle-shell
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='OrivelleOS desktop shell assets and design tokens'
+arch=('any')
+license=('GPL3')
+source=('orivelle.css')
+b2sums=('SKIP')
+
+package() {
+  install -Dm644 "$srcdir/orivelle.css" \
+    "$pkgdir/usr/share/orivelle/shell/orivelle.css"
+}
+

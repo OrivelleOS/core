@@ -1,0 +1,22 @@
+[package]
+name = "orivelle-compositor"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "The OrivelleOS Wayland compositor and XWayland host"
+
+[dependencies]
+# The first development target is nested Winit. DRM/libinput are enabled by
+# the distro package once the target image has the full seat stack installed.
+smithay = { version = "0.7", default-features = false, features = ["backend_winit", "renderer_gl", "wayland_frontend", "xwayland"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+wayland-protocols = { version = "0.32", features = ["server"] }
+wayland-server = "0.31"
+winit = "0.30"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+

@@ -1,0 +1,6 @@
+public/
+*.pkg.tar.*
+*.db
+*.db.tar.gz
+**/source/target/
+

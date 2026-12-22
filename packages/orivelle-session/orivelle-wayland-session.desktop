@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Orivelle
+Comment=OrivelleOS desktop session
+Exec=/usr/bin/orivelle-session
+TryExec=/usr/bin/orivelle-session
+Type=Application
+DesktopNames=Orivelle
+

@@ -1,0 +1,16 @@
+pkgname=orivelle-session
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='OrivelleOS desktop session files'
+arch=('any')
+license=('GPL3')
+depends=('orivelle-compositor')
+source=('orivelle-session' 'orivelle-wayland-session.desktop')
+b2sums=('SKIP' 'SKIP')
+
+package() {
+  install -Dm755 "$srcdir/orivelle-session" "$pkgdir/usr/bin/orivelle-session"
+  install -Dm644 "$srcdir/orivelle-wayland-session.desktop" \
+    "$pkgdir/usr/share/wayland-sessions/orivelle.desktop"
+}
+

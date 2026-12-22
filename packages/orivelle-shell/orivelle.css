@@ -1,0 +1,39 @@
+/* Orivelle material tokens. Keep these values platform-neutral. */
+:root {
+  color-scheme: dark;
+  --orivelle-ink: #f7f9ff;
+  --orivelle-muted-ink: #c4c9d8;
+  --orivelle-accent: #8cc8ff;
+  --orivelle-glass-tint: rgba(27, 35, 58, 0.68);
+  --orivelle-glass-tint-strong: rgba(20, 27, 47, 0.88);
+  --orivelle-glass-edge: rgba(255, 255, 255, 0.24);
+  --orivelle-glass-edge-hot: rgba(255, 255, 255, 0.42);
+  --orivelle-glass-shadow: rgba(4, 7, 18, 0.42);
+  --orivelle-radius-large: 22px;
+  --orivelle-radius-medium: 14px;
+  --orivelle-blur: 28px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --orivelle-glass-tint: #202941;
+    --orivelle-glass-tint-strong: #182035;
+    --orivelle-glass-edge: #65718f;
+    --orivelle-blur: 0px;
+  }
+}
+
+.glass-surface {
+  background: var(--orivelle-glass-tint);
+  border: 1px solid var(--orivelle-glass-edge);
+  border-radius: var(--orivelle-radius-large);
+  box-shadow: 0 18px 55px var(--orivelle-glass-shadow),
+              inset 0 1px 0 var(--orivelle-glass-edge-hot);
+  backdrop-filter: blur(var(--orivelle-blur)) saturate(135%);
+}
+
+.glass-surface--solid {
+  background: var(--orivelle-glass-tint-strong);
+  backdrop-filter: none;
+}
+
