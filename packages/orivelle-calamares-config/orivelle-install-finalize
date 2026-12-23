@@ -13,6 +13,15 @@ systemctl set-default graphical.target 2>/dev/null || true
 systemctl enable NetworkManager.service 2>/dev/null || true
 
 mkdir -p /etc/sddm.conf.d
+# The live image may autologin root. Strip that live-only block before the
+# installed system is handed over to SDDM.
+for config in /etc/sddm.conf /etc/sddm.conf.d/*.conf; do
+    [ -f "$config" ] || continue
+    temp=$(mktemp)
+    awk 'BEGIN { skip = 0 } /^\[Autologin\][[:space:]]*$/ { skip = 1; next } /^\[/ { skip = 0 } !skip { print }' "$config" > "$temp"
+    cat "$temp" > "$config"
+    rm -f "$temp"
+done
 cat > /etc/sddm.conf.d/orivelle.conf <<'EOF'
 [General]
 DisplayServer=wayland
