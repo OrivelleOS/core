@@ -1,17 +1,20 @@
 pkgname=orivelle-calamares-config
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Calamares branding and package configuration for OrivelleOS'
 arch=('any')
 license=('GPL3')
 depends=('calamares')
-source=('settings.conf' 'branding.desc' 'packages.conf' 'partition.conf' 'orivelle-installer' 'orivelle-installer.desktop')
-b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+source=('settings.conf' 'branding.desc' 'packages.conf' 'partition.conf' 'unpackfs.conf' 'shellprocess.conf' 'orivelle-install-finalize' 'orivelle-installer' 'orivelle-installer.desktop')
+b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 package() {
   install -Dm644 "$srcdir/settings.conf" "$pkgdir/etc/calamares/settings.conf"
   install -Dm644 "$srcdir/branding.desc" "$pkgdir/usr/share/calamares/branding/orivelle/branding.desc"
   install -Dm644 "$srcdir/packages.conf" "$pkgdir/etc/calamares/modules/packages.conf"
   install -Dm644 "$srcdir/partition.conf" "$pkgdir/etc/calamares/modules/partition.conf"
+  install -Dm644 "$srcdir/unpackfs.conf" "$pkgdir/etc/calamares/modules/unpackfs.conf"
+  install -Dm644 "$srcdir/shellprocess.conf" "$pkgdir/etc/calamares/modules/shellprocess.conf"
+  install -Dm755 "$srcdir/orivelle-install-finalize" "$pkgdir/usr/lib/orivelle/orivelle-install-finalize"
   install -Dm755 "$srcdir/orivelle-installer" "$pkgdir/usr/bin/orivelle-installer"
   install -Dm644 "$srcdir/orivelle-installer.desktop" "$pkgdir/usr/share/applications/orivelle-installer.desktop"
 }

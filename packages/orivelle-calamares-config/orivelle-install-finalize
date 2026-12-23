@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+target_root=${ROOT:-/}
+
+if [ "$target_root" != / ]; then
+    exec chroot "$target_root" /usr/lib/orivelle/orivelle-install-finalize
+fi
+
+# Ensure the installed copy boots into KDE and has working networking.
+systemctl enable sddm.service 2>/dev/null || true
+systemctl set-default graphical.target 2>/dev/null || true
+systemctl enable NetworkManager.service 2>/dev/null || true
+
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/orivelle.conf <<'EOF'
+[General]
+DisplayServer=wayland
+
+[Theme]
+Current=breeze
+EOF
+
+# Keep the installer usable from the live image, but remove it from the
+# installed system.  Do not remove shared libraries that KDE may need.
+if command -v pacman >/dev/null 2>&1; then
+    pacman -Rdd --noconfirm orivelle-calamares-config calamares 2>/dev/null || true
+fi
+
+rm -f /usr/lib/orivelle/orivelle-install-finalize
+rmdir /usr/lib/orivelle 2>/dev/null || true
+rm -f /usr/share/applications/orivelle-installer.desktop
+rm -f /usr/bin/orivelle-installer
+
+systemctl daemon-reload 2>/dev/null || true
