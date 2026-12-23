@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OrivelleOS Installer
+Comment=Install OrivelleOS to a disk
+Exec=/usr/bin/orivelle-installer
+Icon=calamares
+Terminal=false
+Categories=System;

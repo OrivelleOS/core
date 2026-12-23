@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+runtime=/run/orivelle-lvm
+mkdir -p "$runtime"
+cp /etc/lvm/lvm.conf "$runtime/lvm.conf"
+perl -0777 -i -pe 's/\t# filter = \[ "a\|\.\*\|" \]/\tfilter = [ "r|\/dev\/sda2|", "r|\/dev\/mapper\/data-.*|", "a|.*|" ]/g; s/\t# global_filter = \[ "a\|\.\*\|" \]/\tglobal_filter = [ "r|\/dev\/sda2|", "r|\/dev\/mapper\/data-.*|", "a|.*|" ]/g' "$runtime/lvm.conf"
+export LVM_SYSTEM_DIR="$runtime"
+systemctl stop lvm2-monitor.service 2>/dev/null || true
+vgchange -an data 2>/dev/null || true
+dmsetup remove --retry /dev/mapper/data-root 2>/dev/null || true
+dmsetup remove --retry /dev/mapper/data-swap 2>/dev/null || true
+exec /usr/bin/calamares "$@"
