@@ -1,12 +1,12 @@
 pkgname=orivelle-calamares-config
 pkgver=0.1.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Calamares branding and package configuration for OrivelleOS'
 arch=('any')
 license=('GPL3')
 depends=('calamares')
-source=('settings.conf' 'branding.desc' 'show.qml' 'packages.conf' 'partition.conf' 'unpackfs.conf' 'shellprocess.conf' 'network-fix.conf' 'orivelle-network-fix' 'browser.conf' 'browser-install.conf' 'orivelle-browser-install' 'orivelle-install-google-chrome' 'orivelle-install-finalize' 'orivelle-installer' 'orivelle-installer.desktop')
-b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+source=('settings.conf' 'branding.desc' 'show.qml' 'packages.conf' 'partition.conf' 'unpackfs.conf' 'shellprocess.conf' 'network-fix.conf' 'orivelle-network-fix' 'browser.conf' 'browser-install.conf' 'orivelle-browser-install' 'orivelle-install-google-chrome' 'orivelle-install-finalize' 'orivelle-installer' 'orivelle-installer.desktop' 'pipewire-root.conf' 'pipewire-pulse-root.conf')
+b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 package() {
   install -Dm644 "$srcdir/settings.conf" "$pkgdir/etc/calamares/settings.conf"
   install -Dm644 "$srcdir/branding.desc" "$pkgdir/usr/share/calamares/branding/orivelle/branding.desc"
@@ -26,5 +26,7 @@ package() {
   install -Dm644 "$srcdir/orivelle-installer.desktop" "$pkgdir/usr/share/applications/orivelle-installer.desktop"
   install -Dm755 "$srcdir/orivelle-installer.desktop" "$pkgdir/etc/skel/Desktop/OrivelleOS Installer.desktop"
   install -Dm755 "$srcdir/orivelle-installer.desktop" "$pkgdir/root/Desktop/OrivelleOS Installer.desktop"
+  install -Dm644 "$srcdir/pipewire-root.conf" "$pkgdir/etc/systemd/user/pipewire.service.d/orivelle-root.conf"
+  install -Dm644 "$srcdir/pipewire-pulse-root.conf" "$pkgdir/etc/systemd/user/pipewire-pulse.service.d/orivelle-root.conf"
 }
 
