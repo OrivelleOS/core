@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+pacman -S --noconfirm --needed git base-devel
+id orivelle-build >/dev/null 2>&1 || useradd --system --create-home --shell /bin/bash orivelle-build
+build_dir=/var/tmp/orivelle-google-chrome
+rm -rf "$build_dir"; install -d -o orivelle-build -g orivelle-build "$build_dir"
+runuser -u orivelle-build -- git clone https://aur.archlinux.org/google-chrome.git "$build_dir/google-chrome"
+runuser -u orivelle-build -- sh -c "cd '$build_dir/google-chrome' && makepkg --nodeps --noconfirm"
+pacman -U --noconfirm "$build_dir/google-chrome/"google-chrome-*.pkg.tar.zst
+userdel --remove orivelle-build 2>/dev/null || true; rm -rf "$build_dir"

@@ -2,7 +2,7 @@ componentName: orivelle
 shortName: Orivelle
 version: 0.1.0
 welcomeStyleCalamares: true
-slideshow: /usr/share/calamares/branding/default/show.qml
+slideshow: /usr/share/calamares/branding/orivelle/show.qml
 strings:
     productName: OrivelleOS
     shortProductName: Orivelle
