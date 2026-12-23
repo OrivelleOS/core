@@ -1,6 +1,6 @@
 pkgname=orivelle-calamares-config
 pkgver=0.1.0
-pkgrel=8
+pkgrel=10
 pkgdesc='Calamares branding and package configuration for OrivelleOS'
 arch=('any')
 license=('GPL3')

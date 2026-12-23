@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+target=${1:?target root is required}
+gateway=$(ip route show default 2>/dev/null | awk 'NR == 1 {print $3}')
+gateway=${gateway:-1.1.1.1}
+rm -f "$target/etc/resolv.conf"
+printf 'nameserver %s\nnameserver 1.1.1.1\n' "$gateway" > "$target/etc/resolv.conf"
