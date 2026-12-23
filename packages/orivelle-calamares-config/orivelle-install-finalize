@@ -30,6 +30,9 @@ fi
 rm -f /usr/lib/orivelle/orivelle-install-finalize
 rmdir /usr/lib/orivelle 2>/dev/null || true
 rm -f /usr/share/applications/orivelle-installer.desktop
+rm -f /usr/share/applications/calamares.desktop
 rm -f /usr/bin/orivelle-installer
+rm -f /root/Desktop/OrivelleOS\ Installer.desktop /etc/skel/Desktop/OrivelleOS\ Installer.desktop
+find /home -path '*/Desktop/OrivelleOS Installer.desktop' -delete 2>/dev/null || true
 
 systemctl daemon-reload 2>/dev/null || true

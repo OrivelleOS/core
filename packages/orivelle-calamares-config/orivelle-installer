@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+systemctl start NetworkManager.service 2>/dev/null || true
+systemctl start systemd-resolved.service 2>/dev/null || true
+
 runtime=/run/orivelle-lvm
 mkdir -p "$runtime"
 cp /etc/lvm/lvm.conf "$runtime/lvm.conf"

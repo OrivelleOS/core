@@ -1,12 +1,12 @@
 pkgname=orivelle-calamares-config
 pkgver=0.1.0
-pkgrel=3
+pkgrel=6
 pkgdesc='Calamares branding and package configuration for OrivelleOS'
 arch=('any')
 license=('GPL3')
 depends=('calamares')
-source=('settings.conf' 'branding.desc' 'show.qml' 'packages.conf' 'partition.conf' 'unpackfs.conf' 'shellprocess.conf' 'browser-choice.conf' 'orivelle-browser-choice' 'orivelle-install-google-chrome' 'orivelle-install-finalize' 'orivelle-installer' 'orivelle-installer.desktop')
-b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+source=('settings.conf' 'branding.desc' 'show.qml' 'packages.conf' 'partition.conf' 'unpackfs.conf' 'shellprocess.conf' 'network-fix.conf' 'orivelle-network-fix' 'browser.conf' 'browser-install.conf' 'orivelle-browser-install' 'orivelle-install-google-chrome' 'orivelle-install-finalize' 'orivelle-installer' 'orivelle-installer.desktop')
+b2sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 package() {
   install -Dm644 "$srcdir/settings.conf" "$pkgdir/etc/calamares/settings.conf"
   install -Dm644 "$srcdir/branding.desc" "$pkgdir/usr/share/calamares/branding/orivelle/branding.desc"
@@ -15,11 +15,16 @@ package() {
   install -Dm644 "$srcdir/partition.conf" "$pkgdir/etc/calamares/modules/partition.conf"
   install -Dm644 "$srcdir/unpackfs.conf" "$pkgdir/etc/calamares/modules/unpackfs.conf"
   install -Dm644 "$srcdir/shellprocess.conf" "$pkgdir/etc/calamares/modules/shellprocess.conf"
-  install -Dm644 "$srcdir/browser-choice.conf" "$pkgdir/etc/calamares/modules/browser-choice.conf"
-  install -Dm755 "$srcdir/orivelle-browser-choice" "$pkgdir/usr/lib/orivelle/orivelle-browser-choice"
+  install -Dm644 "$srcdir/network-fix.conf" "$pkgdir/etc/calamares/modules/network-fix.conf"
+  install -Dm755 "$srcdir/orivelle-network-fix" "$pkgdir/usr/lib/orivelle/orivelle-network-fix"
+  install -Dm644 "$srcdir/browser.conf" "$pkgdir/etc/calamares/modules/browser.conf"
+  install -Dm644 "$srcdir/browser-install.conf" "$pkgdir/etc/calamares/modules/browser-install.conf"
+  install -Dm755 "$srcdir/orivelle-browser-install" "$pkgdir/usr/lib/orivelle/orivelle-browser-install"
   install -Dm755 "$srcdir/orivelle-install-google-chrome" "$pkgdir/usr/lib/orivelle/orivelle-install-google-chrome"
   install -Dm755 "$srcdir/orivelle-install-finalize" "$pkgdir/usr/lib/orivelle/orivelle-install-finalize"
   install -Dm755 "$srcdir/orivelle-installer" "$pkgdir/usr/bin/orivelle-installer"
   install -Dm644 "$srcdir/orivelle-installer.desktop" "$pkgdir/usr/share/applications/orivelle-installer.desktop"
+  install -Dm755 "$srcdir/orivelle-installer.desktop" "$pkgdir/etc/skel/Desktop/OrivelleOS Installer.desktop"
+  install -Dm755 "$srcdir/orivelle-installer.desktop" "$pkgdir/root/Desktop/OrivelleOS Installer.desktop"
 }
 

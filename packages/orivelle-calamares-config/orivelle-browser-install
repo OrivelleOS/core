@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+target=${1:?target root is required}
+choice=${2:-none}
+case "$choice" in
+  chromium) arch-chroot "$target" pacman -S --noconfirm --needed chromium ;;
+  firefox) arch-chroot "$target" pacman -S --noconfirm --needed firefox ;;
+  chrome) arch-chroot "$target" /usr/lib/orivelle/orivelle-install-google-chrome ;;
+  none|*) exit 0 ;;
+esac
