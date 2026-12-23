@@ -1,5 +1,7 @@
 public/
 *.pkg.tar.*
+**/pkg/
+**/src/
 *.db
 *.db.tar.gz
 **/source/target/
